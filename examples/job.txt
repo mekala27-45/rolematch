@@ -1,0 +1,18 @@
+Machine Learning Engineer
+
+About the role
+Build pricing and ranking systems used by merchandising teams every day.
+
+Requirements:
+- 3+ years of Python in production systems
+- Machine learning model development and evaluation
+- Strong SQL over large warehouse tables
+- Spark or Databricks experience required
+- Airflow scheduling for daily jobs
+- AWS deployment experience
+- Docker for model serving
+- Kubernetes in production
+
+Preferred:
+- Terraform
+- Tableau
