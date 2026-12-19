@@ -1,0 +1,20 @@
+Jordan Ellis
+jordan.ellis@example.com | 555-014-2200
+Austin, Texas
+
+Summary
+Machine learning engineer with production pricing and ranking work.
+
+Experience
+- Built machine learning pricing models in Python on Databricks, lifting margin by 4.2 percent across 1200 stores
+- Wrote SQL and Spark jobs over Delta Lake tables holding 900 million rows for daily training sets
+- Shipped Airflow schedules for 45 data pipelines with alerting that cut failed runs by 60 percent
+- Deployed model services on AWS with Docker, serving 3 million predictions daily at 99.9 percent uptime
+- Led migration of feature jobs to MLflow tracking across 18 model versions
+- Expert in Kubernetes
+
+Skills
+Python, SQL, Spark, Databricks, Airflow, AWS, Docker, MLflow, Git, Linux
+
+Education
+MS Data Science, Riverside State University
