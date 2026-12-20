@@ -5,6 +5,8 @@ points back at exact resume lines, every gap is named plainly, and
 identity fields such as name, school, location, and contact details
 never move the score.
 
+Live demo: https://mekala27-45.github.io/rolematch/
+
 ## Problem and user
 
 Keyword counts tell a candidate almost nothing. A resume can mention a
