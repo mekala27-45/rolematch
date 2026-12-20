@@ -147,7 +147,7 @@ footer p{margin:4px 0}
       <button class="btn" id="presetSample" aria-pressed="true">Sample resume</button>
       <button class="btn" id="presetThin" aria-pressed="false">Thin claims resume</button>
       <button class="btn" id="presetStrong" aria-pressed="false">Strong resume</button>
-      <span class="hint">Scores follow the same rules as the command line tool.</span>
+      <span class="hint">These preset scores illustrate the CLI output.</span>
     </div>
     <div class="card coverage">
       <div class="ring" role="img" aria-label="Coverage ring">
@@ -197,14 +197,14 @@ footer p{margin:4px 0}
       </div>
       <div class="card flag fair">
         <h3>Fairness check</h3>
-        <p>Identity stripping runs before scoring. Name, contact details, location, and school names leave the evidence pool, so swapping them cannot move the score.</p>
+        <p>The CLI excludes identity fields from the evidence pool. Swap the sample identity to see the same preset with different personal details.</p>
         <div class="swap">
           <div class="box" id="identityBox">Jordan Ellis, Austin Texas, Riverside State University</div>
           <span class="arrow" aria-hidden="true">&#8594;</span>
           <div class="box">Alex Morgan, Denver Colorado, Lakeside State University</div>
         </div>
-        <p style="margin-top:12px"><button class="btn primary" id="swapBtn">Swap identity and rescore</button></p>
-        <p id="swapResult" aria-live="polite">Coverage before swap: <strong id="swapBefore">90.8%</strong></p>
+        <p style="margin-top:12px"><button class="btn primary" id="swapBtn">Swap sample identity</button></p>
+        <p id="swapResult" aria-live="polite">Preset coverage <strong id="swapBefore">90.8%</strong></p>
       </div>
     </div>
   </section>
@@ -430,13 +430,10 @@ document.getElementById("swapBtn").addEventListener("click", function(){
   swapped = !swapped;
   renderResume();
   render();
-  var p = PRESETS[current];
   document.getElementById("identityBox").textContent = swapped
     ? "Alex Morgan, Denver Colorado, Lakeside State University"
     : "Jordan Ellis, Austin Texas, Riverside State University";
-  document.getElementById("swapResult").innerHTML =
-    "Coverage after swap: <strong>" + pct(p.coverage) + "</strong>. Identical, because identity lines never enter the evidence pool.";
-  document.getElementById("swapBtn").textContent = swapped ? "Swap back and rescore" : "Swap identity and rescore";
+  document.getElementById("swapBtn").textContent = swapped ? "Restore original identity" : "Swap sample identity";
 });
 renderResume();
 render();
