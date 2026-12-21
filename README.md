@@ -1,11 +1,14 @@
-# rolematch
+# RoleMatch
 
-Resume and job description matcher with evidence mapping. Every score
-points back at exact resume lines, every gap is named plainly, and
-identity fields such as name, school, location, and contact details
-never move the score.
+[Open the evidence reader](https://mekala27-45.github.io/rolematch/)
+to compare three fictional work samples against one machine learning job.
+Select Kubernetes, then switch from **Mixed evidence** to **Detailed work**.
+The first sample claims expertise. The second cites a migration and recovery
+test. The reader shows which line earned credit and why.
 
-Live demo: https://mekala27-45.github.io/rolematch/
+RoleMatch is an offline Python tool that matches a resume to a job
+description. It shows the strongest source line for each named skill,
+flags unsupported claims and identifies gaps.
 
 ## Problem and user
 
@@ -51,6 +54,27 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 Installing the package also works: `pip install .` provides the
 `rolematch` command with the same subcommands.
 
+## Rebuild the evidence reader
+
+The static demo uses the same Python matcher as the CLI. It reads
+`examples/job.txt` and three fictional samples in `scripts/build_demo.py`.
+The generated `docs/examples.js` includes the public sample lines, citations,
+scores, flags, suggestions and scores from three identity swaps. Keep
+personal data out of these samples.
+
+From the repository root, run
+
+```bash
+PYTHONPATH=src python scripts/build_demo.py
+PYTHONPATH=src python -m unittest discover -s tests -v
+```
+
+Open `docs/index.html` locally to preview the result. No web server or
+JavaScript build step is required. Commit the regenerated examples with
+changes to the inputs or scoring logic. The test suite checks that the
+generated data is current and that each cited skill occurs in the
+corresponding line of the selected sample.
+
 ## How scoring works
 
 Requirement extraction scans the job description against a skill
@@ -70,11 +94,13 @@ separated skills list is capped at 0.5, because a list entry is a claim,
 not evidence of work. Strength at or above 0.8 is strong, at or above
 0.5 is partial, below that is weak, and no mention is missing.
 
-Coverage is the weighted share of requirements backed by evidence:
-sum of weight times strength, divided by total weight. The demo scores
-0.908, matching 9 of 11 requirements, with Tableau and Terraform as
-gaps and an unsupported Kubernetes claim flagged because the resume
-asserts expertise with no supporting work detail.
+Coverage equals the sum of each weight times its strength, divided by
+the total weight. The CLI demo and **Mixed evidence** example both match
+9 of 11 extracted skills for 90.8% weighted coverage. They lack Tableau
+and Terraform and flag a Kubernetes claim without supporting work detail.
+The **Skills list** example scores 38.3% and **Detailed work** scores 100%.
+The matcher counts both Spark and Databricks when the posting says
+“Spark or Databricks”. These scores describe textual coverage only.
 
 Unsupported claim flags cover two shapes: expertise language for a
 skill with no supporting detail anywhere else in the resume, and vague
@@ -93,10 +119,10 @@ School names are removed from kept lines while degree words stay, since
 a degree can be a real requirement and an institution name cannot.
 City and state pairs are removed from kept lines as well.
 
-Because stripping happens first, changing only name, contact details,
-location, or school cannot change the score. The evaluation suite
-verifies this on every labeled case by swapping three identity variants
-into each resume and confirming identical coverage.
+The evaluation suite swaps three fictional identity variants into
+each labeled case and checks for identical coverage. The reader lets
+you compare the same check for each public sample. Unusual header
+formats may still leave identity text in the evidence pool.
 
 ## Architecture
 
